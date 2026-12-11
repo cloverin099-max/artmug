@@ -72,4 +72,5 @@ c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/c.clientWid
 (function(){function send(){try{parent.postMessage({type:'frameHeight',height:document.documentElement.scrollHeight},'*')}catch(e){}}
 window.addEventListener('load',send);window.addEventListener('resize',send);setTimeout(send,800);})();
 </script>
+<script>window.addEventListener("message",function(e){var d=e.data;if(!d||d.type!=="goto")return;var el=document.getElementById(d.id);if(!el)return;var dt=el.closest("details");if(dt)dt.open=true;requestAnimationFrame(function(){var y=el.getBoundingClientRect().top+window.pageYOffset;try{parent.postMessage({type:"scrolled",y:y},"*");}catch(x){}});});</script>
 </body></html>
